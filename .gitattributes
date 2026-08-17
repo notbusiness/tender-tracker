@@ -1,0 +1,6 @@
+# Единые переводы строк в репозитории независимо от ОС разработчика.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.docx binary

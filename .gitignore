@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Виртуальные окружения ---
+.venv/
+venv/
+env/
+
+# --- Тесты и покрытие ---
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Инструменты ---
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# --- Локальные данные и секреты ---
+.env
+*.db
+*.sqlite3
+*.log
+
+# --- IDE / ОС ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

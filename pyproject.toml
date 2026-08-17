@@ -1,0 +1,16 @@
+[project]
+name = "tender-tracker"
+version = "1.0.0"
+description = "Микросервис трекинга статуса тендеров с полным аудитом изменений"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312", "py313"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error::DeprecationWarning:app.*"]
