@@ -1,0 +1,23 @@
+# Всё, что не нужно в контексте сборки. Меньше контекст — быстрее сборка
+# и меньше шансов случайно занести в образ .env с секретами.
+.git
+.github
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+htmlcov
+.coverage
+coverage.xml
+tests
+*.db
+*.sqlite3
+*.log
+.env
+.idea
+.vscode
+*.md
+!README.md
