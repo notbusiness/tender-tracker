@@ -69,7 +69,9 @@ class ApiError(HTTPException):
         self.details = details or {}
 
 
-def _error_response(status_code: int, code: str, message: str, details: dict[str, Any]) -> JSONResponse:
+def _error_response(
+    status_code: int, code: str, message: str, details: dict[str, Any]
+) -> JSONResponse:
     payload = ErrorResponse(
         error=ErrorBody(code=code, message=message, details=details),
         request_id=get_request_id(),

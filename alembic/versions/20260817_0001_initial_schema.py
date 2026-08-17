@@ -42,7 +42,9 @@ def _status_enum(name: str) -> sa.Enum:
 def upgrade() -> None:
     op.create_table(
         "tenders",
-        sa.Column("id", sa.Uuid(as_uuid=True), nullable=False, comment="Внутренний идентификатор тендера"),
+        sa.Column(
+            "id", sa.Uuid(as_uuid=True), nullable=False, comment="Внутренний идентификатор тендера"
+        ),
         sa.Column(
             "registry_number",
             sa.String(64),
@@ -145,7 +147,9 @@ def upgrade() -> None:
             nullable=False,
             comment="КТО: идентификатор пользователя или системы, инициировавшей изменение",
         ),
-        sa.Column("reason", sa.Text(), nullable=True, comment="ПОЧЕМУ: обоснование изменения статуса"),
+        sa.Column(
+            "reason", sa.Text(), nullable=True, comment="ПОЧЕМУ: обоснование изменения статуса"
+        ),
         sa.Column(
             "changed_at",
             sa.DateTime(timezone=True),

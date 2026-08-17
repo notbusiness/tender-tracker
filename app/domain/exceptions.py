@@ -60,7 +60,11 @@ class InvalidStatusTransitionError(DomainError):
         hint = ", ".join(sorted(allowed)) if allowed else "нет (терминальный статус)"
         super().__init__(
             f"Переход {current!r} -> {target!r} запрещён. Допустимые статусы: {hint}",
-            {"current_status": current, "target_status": target, "allowed_statuses": sorted(allowed)},
+            {
+                "current_status": current,
+                "target_status": target,
+                "allowed_statuses": sorted(allowed),
+            },
         )
 
 

@@ -164,4 +164,6 @@ class Tender(Base):
     )
 
     def __repr__(self) -> str:  # pragma: no cover - отладочное представление
-        return f"<Tender id={self.id} registry_number={self.registry_number!r} status={self.status}>"
+        return (
+            f"<Tender id={self.id} registry_number={self.registry_number!r} status={self.status}>"
+        )

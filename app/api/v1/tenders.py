@@ -19,7 +19,9 @@ router = APIRouter(prefix="/tenders", tags=["Тендеры"])
 
 #: Описания ответов для OpenAPI. Вынесены в константы, чтобы схема ошибки
 #: не дублировалась в каждом декораторе.
-_NOT_FOUND = {status.HTTP_404_NOT_FOUND: {"model": ErrorResponse, "description": "Тендер не найден"}}
+_NOT_FOUND = {
+    status.HTTP_404_NOT_FOUND: {"model": ErrorResponse, "description": "Тендер не найден"}
+}
 _CONFLICT = {
     status.HTTP_409_CONFLICT: {
         "model": ErrorResponse,

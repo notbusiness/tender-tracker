@@ -208,7 +208,10 @@ class TenderService:
         current: TenderStatus = TenderStatus(tender.status)
         target: TenderStatus = payload.to_status
 
-        if payload.expected_current_status is not None and payload.expected_current_status != current:
+        if (
+            payload.expected_current_status is not None
+            and payload.expected_current_status != current
+        ):
             raise StatusPreconditionFailedError(
                 payload.expected_current_status.value, current.value
             )

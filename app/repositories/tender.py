@@ -59,7 +59,9 @@ class TenderRepository:
         гарантией уникальности: между SELECT и INSERT остаётся гонка. Настоящую
         гарантию даёт UNIQUE-индекс в БД, ошибку которого перехватывает сервис.
         """
-        statement = select(select(Tender.id).where(Tender.registry_number == registry_number).exists())
+        statement = select(
+            select(Tender.id).where(Tender.registry_number == registry_number).exists()
+        )
         result = await self._session.execute(statement)
         return bool(result.scalar())
 

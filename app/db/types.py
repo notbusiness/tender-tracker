@@ -34,7 +34,9 @@ class _SqliteMoney(TypeDecorator[Decimal]):
     impl = String(_SQLITE_MONEY_WIDTH)
     cache_ok = True
 
-    def process_bind_param(self, value: Decimal | int | float | None, dialect) -> str | None:  # noqa: ANN001
+    def process_bind_param(
+        self, value: Decimal | int | float | None, dialect
+    ) -> str | None:  # noqa: ANN001
         if value is None:
             return None
         # Приводим через str(), чтобы случайно переданный float не потерял точность
