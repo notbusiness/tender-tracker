@@ -158,13 +158,18 @@ class TenderRead(TenderBase):
 
 
 class StatusChangeRequest(BaseModel):
-    """Тело запроса на смену статуса."""
+    """Тело запроса на смену статуса.
+
+    Поля «кто изменил» здесь нет намеренно. Автор изменения берётся из заголовка
+    ``X-Actor-Id``, который в реальной системе проставляет шлюз после аутентификации.
+    Позволить клиенту передать автора в теле запроса — значит сделать журнал аудита
+    подделываемым: любой пользователь смог бы записать чужой логин в историю.
+    """
 
     model_config = ConfigDict(
         json_schema_extra={
             "example": {
                 "to_status": "won",
-                "changed_by": "ivanov@example.com",
                 "reason": "Заказчик опубликовал протокол подведения итогов, победитель — мы",
                 "expected_current_status": "active",
             }
@@ -172,11 +177,6 @@ class StatusChangeRequest(BaseModel):
     )
 
     to_status: TenderStatus = Field(description="Целевой статус")
-    changed_by: str = Field(
-        min_length=1,
-        max_length=255,
-        description="КТО инициировал изменение: логин пользователя или имя системы",
-    )
     reason: str | None = Field(
         default=None,
         max_length=4000,
@@ -189,14 +189,6 @@ class StatusChangeRequest(BaseModel):
         "и не совпадает с фактическим статусом, запрос отклоняется с кодом 409 "
         "вместо того, чтобы затереть чужое изменение",
     )
-
-    @field_validator("changed_by")
-    @classmethod
-    def _strip_changed_by(cls, value: str) -> str:
-        stripped = value.strip()
-        if not stripped:
-            raise ValueError("поле changed_by не может быть пустым")
-        return stripped
 
     @field_validator("reason")
     @classmethod
